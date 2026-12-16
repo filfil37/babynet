@@ -1,18 +1,18 @@
 import { Route, Routes } from "react-router";
+import Navbar from "./components/Navbar";
 import Consultations from "./pages/Consultations";
-import Booking from "./pages/Booking";
 
 function App() {
 
 	return (
-	<>
+	  <>
+		  <Navbar />
     	<Routes>
-			<Route path="/" />
-			<Route path="/recipes" />
-			<Route path="/community" />
-			<Route path="/consultations" element={<Consultations />} />
-			<Route path="/consultations/:id" element={<Booking />} />
-			<Route path="/login" />
+        <Route path="/" />
+        <Route path="/recipes" />
+        <Route path="/community" />
+        <Route path="/consultations" element={<Consultations />} />
+        <Route path="/login" />
     	</Routes>
     </>
   	)
