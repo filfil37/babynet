@@ -1,9 +1,11 @@
-import { Route, Routes } from "react-router"
+import { Route, Routes } from "react-router";
+import Navbar from "./components/Navbar";
 
 function App() {
 
 	return (
 	<>
+		<Navbar />
     	<Routes>
 			<Route path="/" />
 			<Route path="/recipes" />
