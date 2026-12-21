@@ -1,1 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+@theme {
+  --font-community: "DM Sans", sans-serif;
+
+  --color-community-primary: #486d91;
+  --color-community-primary-hover: #365876;
+  --color-community-light: #e3effb;
+  --color-community-background: #fbfaf8;
+  --color-community-text: #233146;
+  --color-community-body: #374151;
+  --color-community-subtle: #59636f;
+  --color-community-muted: #64748b;
+  --color-community-border: #e4e7ec;
+  --color-community-header: #f1f6fa;
+
+  --color-pastel-pink: #fce6e6;
+  --color-pastel-blue: #dcebf7;
+  --color-pastel-yellow: #fff3ce;
+  --color-pastel-lavender: #ede8f7;
+  --color-pastel-rose: #fce7ef;
+  --color-pastel-peach: #fce6d9;
+  --color-pastel-mint: #e2f3eb;
+  --color-pastel-gray: #edf1f6;
+}
+
+.font-community :focus-visible {
+  outline: 2px solid var(--color-community-primary);
+  outline-offset: 2px;
+}
