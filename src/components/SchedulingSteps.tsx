@@ -1,18 +1,23 @@
 export default function SchedulingSteps() {
-    return (
-        <div className="pt-8 px-2 flex flex-col justify-evenly gap-5 sm:flex-row">
-            <div className="m-auto p-6 h-38 w-64 rounded-3xl text-center text-2xl bg-violet-50 outline outline-violet-300 shadow-md">
-                <span className="rounded-full px-2 bg-violet-200 text-violet-950">1</span>
-                <p className="mt-2 text-violet-950">Find an expert</p>
-            </div>
-            <div className="m-auto p-6 h-38 w-64 rounded-3xl text-center text-2xl bg-purple-50 outline outline-purple-300 shadow-md">
-                <span className="rounded-full px-2 bg-purple-200 text-purple-950">2</span>
-                <p className="mt-2 text-purple-950">Choose time that works for you</p>
-            </div>
-            <div className="m-auto p-6 h-38 w-64 rounded-3xl text-center text-2xl bg-fuchsia-50 outline outline-fuchsia-300 shadow-md">
-                <span className="rounded-full px-2 bg-fuchsia-200 text-fuchsia-950">3</span>
-                <p className="mt-2 text-fuchsia-950">Enter payment details</p>
-            </div>
+  const steps = [
+    { number: "1", text: "Find an expert" },
+    { number: "2", text: "Choose time that works for you" },
+    { number: "3", text: "Enter payment details" },
+  ];
+
+  return (
+    <div className="mt-6 flex flex-col justify-evenly gap-4 sm:flex-row">
+      {steps.map((step) => (
+        <div
+          key={step.number}
+          className="m-auto w-64 rounded-2xl border border-community-border bg-white p-5 text-center shadow-sm"
+        >
+          <span className="rounded-full bg-community-light px-2.5 py-0.5 text-sm font-semibold text-community-primary-hover">
+            {step.number}
+          </span>
+          <p className="mt-2 text-[15px] font-medium text-community-text">{step.text}</p>
         </div>
-    )
+      ))}
+    </div>
+  );
 }

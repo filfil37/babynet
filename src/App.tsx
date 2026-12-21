@@ -5,6 +5,7 @@ import Community from "./pages/Community";
 import PostDetails from "./pages/PostDetails";
 import PostForm from "./pages/PostForm";
 import TestLogin from "./pages/TestLogin";
+import Booking from "./pages/Booking";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/community/edit/:id" element={<PostForm />} />
         <Route path="/community/:id" element={<PostDetails />} />
         <Route path="/consultations" element={<Consultations />} />
+        <Route path="/consultations/:id" element={<Booking />} />
         <Route path="/login" />
       </Routes>
     </>
