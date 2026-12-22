@@ -3,14 +3,14 @@ import { useNavigate } from "react-router";
 import { ChevronDown, Plus, Search } from "lucide-react";
 import CommunityFilters from "../components/community/CommunityFilters";
 import CommunityHeader from "../components/community/CommunityHeader";
+import CommunitySidebar from "../components/community/CommunitySidebar";
 import LoginPrompt from "../components/community/LoginPrompt";
 import PostCard from "../components/community/PostCard";
 import ConfirmDialog from "../components/community/ConfirmDialog";
 import WellbeingCard from "../components/community/WellbeingCard";
-import { deletePost, getCurrentUser, getPosts, savedView, toggleLike, toggleSave, type Post, type User } from "../data/community";
+import { deletePost, getCurrentUser, getPosts, savedView, sortOptions, toggleLike, toggleSave, type Post, type User } from "../data/community";
 
 const tabs = ["All posts", "My posts", "Saved"];
-const sortOptions = ["Newest", "Popular", "Unanswered"];
 const POSTS_PER_PAGE = 10;
 
 export default function Community() {
@@ -196,8 +196,6 @@ export default function Community() {
   const myPostsCount = posts.filter((post) => post.isMine).length;
   const savedCount = posts.filter((post) => post.savedByMe).length;
 
-  const isSmallScreen = window.innerWidth < 400;
-
   let emptyText = "Try another age or topic, or clear the filters.";
   if (selectedTab === "My posts") {
     emptyText = "Share a question or an experience with other parents.";
@@ -208,113 +206,128 @@ export default function Community() {
 
   return (
     <div className="min-h-screen bg-community-background pb-28 font-community text-community-text">
-      <div className="mx-auto max-w-[1000px] px-4 pb-6 sm:px-6">
+      <div className="mx-auto max-w-[1100px] px-4 pb-6 sm:px-6">
         <CommunityHeader onNewPost={handleNewPost} />
 
         <CommunityFilters
           selectedAge={selectedAge}
           selectedTopic={selectedTopic}
+          sort={sort}
           onAgeChange={handleAgeChange}
           onTopicChange={handleTopicChange}
+          onSortChange={handleSort}
           hasFilters={hasFilters}
           onClearFilters={clearFilters}
         />
 
-        {selectedTopic === "Parent wellbeing" && <WellbeingCard />}
+        <div className="lg:mt-4 lg:flex lg:gap-6">
+          <CommunitySidebar
+            selectedAge={selectedAge}
+            selectedTopic={selectedTopic}
+            onAgeChange={handleAgeChange}
+            onTopicChange={handleTopicChange}
+            hasFilters={hasFilters}
+            onClearFilters={clearFilters}
+          />
 
-        <div className="mt-6 flex gap-6 border-b border-community-border">
-          {tabs.map((tab) => {
-            let style = "-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-3 text-[15px]";
-            if (tab === selectedTab) {
-              style = style + " border-community-primary font-semibold text-community-primary";
-            } else {
-              style = style + " border-transparent font-medium text-community-muted hover:text-community-text";
-            }
+          <div className="min-w-0 flex-1">
+            {selectedTopic === "Parent wellbeing" && <WellbeingCard />}
 
-            let count = "";
-            if (tab === "My posts" && user !== null) {
-              count = String(myPostsCount);
-            }
-            if (tab === "Saved" && user !== null) {
-              count = String(savedCount);
-            }
+            <div className="mt-5 flex gap-6 border-b border-community-border lg:mt-0 lg:pt-2">
+              {tabs.map((tab) => {
+                let style = "-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-3 text-[15px]";
+                if (tab === selectedTab) {
+                  style = style + " border-community-primary font-semibold text-community-primary";
+                } else {
+                  style = style + " border-transparent font-medium text-community-muted hover:text-community-text";
+                }
 
-            return (
-              <button key={tab} className={style} onClick={() => handleTab(tab)} aria-pressed={tab === selectedTab}>
-                {tab}
-                {count !== "" && <span className="ml-1.5 text-xs font-normal text-community-muted">{count}</span>}
-              </button>
-            );
-          })}
-        </div>
+                let count = "";
+                if (tab === "My posts" && user !== null) {
+                  count = String(myPostsCount);
+                }
+                if (tab === "Saved" && user !== null) {
+                  count = String(savedCount);
+                }
 
-        <div className="mt-4 flex gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-community-muted" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => handleSearch(e.target.value)}
-              placeholder={isSmallScreen ? "Search..." : "Search posts"}
-              aria-label="Search posts"
-              className="h-11 w-full rounded-[10px] border border-community-border bg-white pl-10 pr-3 text-[15px] outline-none placeholder:text-community-muted focus:border-community-primary"
-            />
-          </div>
-          <div className="relative w-[118px] shrink-0 sm:w-[160px]">
-            <select
-              value={sort}
-              onChange={(e) => handleSort(e.target.value)}
-              aria-label="Sort posts"
-              className="h-11 w-full cursor-pointer appearance-none rounded-[10px] border border-community-border bg-white pl-3 pr-9 text-[15px] outline-none focus:border-community-primary"
-            >
-              {sortOptions.map((option) => (
-                <option key={option}>{option}</option>
+                return (
+                  <button key={tab} className={style} onClick={() => handleTab(tab)} aria-pressed={tab === selectedTab}>
+                    {tab}
+                    {count !== "" && <span className="ml-1.5 text-xs font-normal text-community-muted">{count}</span>}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-4 flex gap-2">
+              <div className="relative min-w-0 flex-1">
+                <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-community-muted" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => handleSearch(e.target.value)}
+                  placeholder="Search posts"
+                  aria-label="Search posts"
+                  className="h-11 w-full rounded-[10px] border border-community-border bg-white pl-10 pr-3 text-[15px] outline-none placeholder:text-community-muted focus:border-community-primary"
+                />
+              </div>
+              <div className="relative hidden w-[160px] shrink-0 lg:block">
+                <select
+                  value={sort}
+                  onChange={(e) => handleSort(e.target.value)}
+                  aria-label="Sort posts"
+                  className="h-11 w-full cursor-pointer appearance-none rounded-[10px] border border-community-border bg-white pl-3 pr-9 text-[15px] outline-none focus:border-community-primary"
+                >
+                  {sortOptions.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
+                </select>
+                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-community-muted" />
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-3 sm:gap-4">
+              {shownPosts.map((post) => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  onLike={handleLike}
+                  onSave={handleSave}
+                  onDelete={(post) => setPostToDelete(post)}
+                />
               ))}
-            </select>
-            <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-community-muted" />
-          </div>
-        </div>
+            </div>
 
-        <div className="mt-4 flex flex-col gap-3 sm:gap-4">
-          {shownPosts.map((post) => (
-            <PostCard
-              key={post.id}
-              post={post}
-              onLike={handleLike}
-              onSave={handleSave}
-              onDelete={(post) => setPostToDelete(post)}
-            />
-          ))}
-        </div>
+            {isLoading && <p className="mt-8 text-center text-sm text-community-muted">Loading posts...</p>}
 
-        {isLoading && <p className="mt-8 text-center text-sm text-community-muted">Loading posts...</p>}
+            {errorMessage !== "" && (
+              <p className="mt-4 rounded-[10px] bg-rose-50 px-4 py-3 text-sm text-rose-700">{errorMessage}</p>
+            )}
 
-        {errorMessage !== "" && (
-          <p className="mt-4 rounded-[10px] bg-rose-50 px-4 py-3 text-sm text-rose-700">{errorMessage}</p>
-        )}
+            {!isLoading && errorMessage === "" && visiblePosts.length === 0 && (
+              <div className="mt-4 rounded-2xl border border-dashed border-community-border bg-white p-8 text-center">
+                <p className="font-semibold">No posts found</p>
+                <p className="mt-1 text-sm text-community-muted">{emptyText}</p>
+              </div>
+            )}
 
-        {!isLoading && errorMessage === "" && visiblePosts.length === 0 && (
-          <div className="mt-4 rounded-2xl border border-dashed border-community-border bg-white p-8 text-center">
-            <p className="font-semibold">No posts found</p>
-            <p className="mt-1 text-sm text-community-muted">{emptyText}</p>
-          </div>
-        )}
-
-        {visiblePosts.length > 0 && (
-          <div className="mt-6 text-center">
-            <p className="text-sm text-community-muted">
-              {shownPosts.length} of {visiblePosts.length} posts
-            </p>
-            {visiblePosts.length > visibleCount && (
-              <button
-                onClick={() => setVisibleCount(visibleCount + POSTS_PER_PAGE)}
-                className="mt-3 cursor-pointer rounded-[10px] border border-community-border bg-white px-5 py-2.5 text-sm font-semibold text-community-text hover:bg-community-light"
-              >
-                Load more
-              </button>
+            {visiblePosts.length > 0 && (
+              <div className="mt-6 text-center">
+                <p className="text-sm text-community-muted">
+                  {shownPosts.length} of {visiblePosts.length} posts
+                </p>
+                {visiblePosts.length > visibleCount && (
+                  <button
+                    onClick={() => setVisibleCount(visibleCount + POSTS_PER_PAGE)}
+                    className="mt-3 cursor-pointer rounded-[10px] border border-community-border bg-white px-5 py-2.5 text-sm font-semibold text-community-text hover:bg-community-light"
+                  >
+                    Load more
+                  </button>
+                )}
+              </div>
             )}
           </div>
-        )}
+        </div>
       </div>
 
       <button

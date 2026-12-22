@@ -7,6 +7,7 @@ import {
   ageGroups,
   getCurrentUser,
   getPost,
+  PREGNANCY_AGE,
   showNewPostFirst,
   topics,
   updatePost,
@@ -19,7 +20,7 @@ const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
 const selectStyle =
-  "h-11 w-full cursor-pointer rounded-[10px] border border-community-border bg-white px-3 text-[15px] outline-none focus:border-community-primary";
+  "h-11 w-full cursor-pointer disabled:cursor-default disabled:bg-community-background disabled:text-community-muted rounded-[10px] border border-community-border bg-white px-3 text-[15px] outline-none focus:border-community-primary";
 
 function releasePreview(url: string | null) {
   if (url !== null && url.startsWith("blob:")) {
@@ -74,7 +75,10 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
   const navigate = useNavigate();
 
   const [body, setBody] = useState(editingPost ? editingPost.body : "");
-  const [age, setAge] = useState(editingPost ? editingPost.age : searchParams.get("age") ?? "");
+  const [age, setAge] = useState(() => {
+    const startAge = editingPost ? editingPost.age : searchParams.get("age") ?? "";
+    return startAge === PREGNANCY_AGE ? "" : startAge;
+  });
   const [topic, setTopic] = useState(editingPost ? editingPost.topic : searchParams.get("topic") ?? "");
   const [isAnonymous, setIsAnonymous] = useState(editingPost ? editingPost.isAnonymous : false);
   const [imageUrl, setImageUrl] = useState<string | null>(editingPost ? editingPost.imageUrl : null);
@@ -82,6 +86,8 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+
+  const isPregnancy = topic === "Pregnancy";
 
   const latestImage = useRef<string | null>(null);
 
@@ -134,7 +140,7 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
       setError("Write something before posting.");
       return;
     }
-    if (age === "") {
+    if (!isPregnancy && age === "") {
       setError("Choose an age group.");
       return;
     }
@@ -143,7 +149,8 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
       return;
     }
 
-    const data = { body: body.trim(), age, topic, isAnonymous };
+    const postAge = isPregnancy ? PREGNANCY_AGE : age;
+    const data = { body: body.trim(), age: postAge, topic, isAnonymous };
     setIsSaving(true);
 
     try {
@@ -152,7 +159,7 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
         await updatePost(editingPost, data, keptImageUrl, imageFile, user);
       } else {
         await addPost(data, imageFile, user);
-        showNewPostFirst(age, topic);
+        showNewPostFirst(postAge, topic);
       }
       navigate("/community");
     } catch {
@@ -203,7 +210,8 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <select
-              value={age}
+              value={isPregnancy ? PREGNANCY_AGE : age}
+              disabled={isPregnancy}
               onChange={(e) => {
                 setAge(e.target.value);
                 setError("");
@@ -211,11 +219,17 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
               className={selectStyle}
               aria-label="Age group"
             >
-              <option value="">Choose an age group</option>
+              {isPregnancy ? (
+                <option value={PREGNANCY_AGE}>No child's age needed</option>
+              ) : (
+                <>
+                  <option value="">Choose an age group</option>
 
-              {ageGroups.slice(1).map((group) => (
-                <option key={group.label}>{group.label}</option>
-              ))}
+                  {ageGroups.slice(1).map((group) => (
+                    <option key={group.label}>{group.label}</option>
+                  ))}
+                </>
+              )}
             </select>
             <select
               value={topic}
@@ -233,6 +247,9 @@ function PostFormContent({ user, editingPost }: PostFormContentProps) {
               ))}
             </select>
           </div>
+          {!isPregnancy && (
+            <p className="mt-1.5 text-xs text-community-muted">Expecting? Choose the Pregnancy topic, no age needed.</p>
+          )}
 
           {imageUrl === null ? (
             <div className="mt-4">

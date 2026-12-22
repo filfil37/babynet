@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Bookmark, Ellipsis, Heart, MessageCircle, Pencil, Trash2 } from "lucide-react";
-import { getAgeColor, type Post } from "../../data/community";
+import { getAgeColor, PREGNANCY_AGE, type Post } from "../../data/community";
 import { timeAgo } from "../../utils/timeAgo";
 import Avatar from "./Avatar";
 import PostImage from "./PostImage";
@@ -33,7 +33,7 @@ export default function PostCard({ post, onLike, onSave, onDelete }: PostCardPro
   }
 
   return (
-    <article className="rounded-2xl border border-community-border bg-white p-4 sm:p-6">
+    <article className="rounded-2xl border border-community-border bg-white p-4 transition-colors hover:border-community-primary/40 sm:p-6">
 
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 items-center gap-3">
@@ -48,9 +48,11 @@ export default function PostCard({ post, onLike, onSave, onDelete }: PostCardPro
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className={"rounded-md px-2 py-0.5 text-xs font-medium text-community-text " + getAgeColor(post.age)}>
-            {post.age}
-          </span>
+          {post.age !== PREGNANCY_AGE && (
+            <span className={"rounded-md px-2 py-0.5 text-xs font-medium text-community-text " + getAgeColor(post.age)}>
+              {post.age}
+            </span>
+          )}
           <TopicTag topic={post.topic} />
 
           {isMine && (
