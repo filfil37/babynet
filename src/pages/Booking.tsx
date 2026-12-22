@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { InlineWidget } from "react-calendly";
+import { InlineWidget, useCalendlyEventListener } from "react-calendly";
 import { ArrowLeft, CheckCircle2, CreditCard } from "lucide-react";
 import LoginPrompt from "../components/community/LoginPrompt";
 import { confirmBooking, type Meeting } from "../data/consultations";
@@ -12,11 +12,12 @@ type Scheduled = {
   inviteeUri: string;
 };
 
-// Calendly's callback wraps the URIs in a payload object; this handles both shapes.
-function extractUris(detail: unknown): Scheduled | null {
-  const payload = (detail as any)?.payload ?? detail ?? {};
-  const eventUri = payload.event_uri ?? payload.eventUri;
-  const inviteeUri = payload.invitee_uri ?? payload.inviteeUri;
+// The hook's event carries the URIs at e.data.payload.event.uri and
+// e.data.payload.invitee.uri; the other shapes are kept as fallbacks.
+function extractUris(detail: any): Scheduled | null {
+  const payload = detail?.data?.payload ?? detail?.payload ?? detail ?? {};
+  const eventUri = payload.event?.uri ?? payload.event_uri ?? payload.eventUri;
+  const inviteeUri = payload.invitee?.uri ?? payload.invitee_uri ?? payload.inviteeUri;
   if (typeof eventUri !== "string" || typeof inviteeUri !== "string") {
     return null;
   }
@@ -46,6 +47,18 @@ export default function Booking() {
     }
     loadPage();
   }, []);
+
+  // The documented way to hear about the booking from the widget.
+  useCalendlyEventListener({
+    onEventScheduled: (e) => {
+      const uris = extractUris(e);
+      if (uris === null) {
+        setErrorMessage("The booking could not be read from Calendly. Please reload the page and try again.");
+        return;
+      }
+      setScheduled(uris);
+    },
+  });
 
   if (isLoading) {
     return (
@@ -89,15 +102,6 @@ export default function Booking() {
     );
   }
 
-  function handleScheduled(detail: unknown) {
-    const uris = extractUris(detail);
-    if (uris === null) {
-      setErrorMessage("The booking could not be read from Calendly. Please reload the page and try again.");
-      return;
-    }
-    setScheduled(uris);
-  }
-
   async function handleConfirm() {
     if (scheduled === null) {
       return;
@@ -105,7 +109,7 @@ export default function Booking() {
     setIsConfirming(true);
     setErrorMessage("");
     try {
-      const saved = await confirmBooking(scheduled.eventUri, scheduled.inviteeUri, doctor.id, doctor.name);
+      const saved = await confirmBooking(scheduled.eventUri, scheduled.inviteeUri, doctor?.id ?? "", doctor?.name ?? "");
       setMeeting(saved);
     } catch {
       setErrorMessage("The booking could not be saved. Please try again.");
@@ -143,11 +147,7 @@ export default function Booking() {
         ) : scheduled === null ? (
           <>
             <div className="mt-6 overflow-hidden rounded-2xl border border-community-border bg-white">
-              <InlineWidget
-                url={doctor.calendlyUrl}
-                styles={{ height: 680 }}
-                onEventScheduled={handleScheduled}
-              />
+              <InlineWidget url={doctor.calendlyUrl} styles={{ height: 680 }} />
             </div>
             {errorMessage !== "" && (
               <p className="mt-4 rounded-[10px] bg-rose-50 px-4 py-3 text-sm text-rose-700">{errorMessage}</p>

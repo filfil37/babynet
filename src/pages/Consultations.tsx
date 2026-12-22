@@ -1,6 +1,5 @@
-import ProfileCard from "../components/ProfileCard";
-import ScheduledMeetings from "../components/ScheduledMeetings";
-import SchedulingSteps from "../components/SchedulingSteps";
+import ProfileCard from "../components/consultations/ProfileCard";
+import ScheduledMeetings from "../components/consultations/ScheduledMeetings";
 import { getDoctors } from "../data/doctors";
 
 export default function Consultations() {
@@ -16,8 +15,6 @@ export default function Consultations() {
           </h1>
           <p className="mt-0.5 text-[15px] text-community-subtle">Talk to an expert when you need one.</p>
         </div>
-
-        <SchedulingSteps />
 
         <ScheduledMeetings />
 

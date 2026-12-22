@@ -10,6 +10,7 @@
 // Secret:  supabase secrets set CALENDLY_TOKEN=your-personal-access-token
 //          (create the token at developer.calendly.com; it needs scheduled_events read and write)
 
+/*
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase = createClient(
@@ -19,10 +20,19 @@ const supabase = createClient(
 
 const CALENDLY_TOKEN = Deno.env.get("CALENDLY_TOKEN") ?? "";
 
+// The browser sends an OPTIONS preflight before the real POST, and it must be
+// answered with these headers or the request is blocked as cross-origin.
+// "*" lets any origin call the function; when you know your app's final
+// address, you can replace it with that one origin for tighter security.
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
   });
 }
 
@@ -42,6 +52,10 @@ function lastSegment(uri: string): string {
 }
 
 Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: corsHeaders });
+  }
+
   if (req.method !== "POST") {
     return json({ error: "POST only" }, 405);
   }
@@ -154,3 +168,4 @@ Deno.serve(async (req: Request) => {
     return json({ error: String((err as Error)?.message ?? err) }, 500);
   }
 });
+*/

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import LoginPrompt from "./community/LoginPrompt";
-import { cancelMeeting, getMeetings, type Meeting } from "../data/consultations";
-import { getCurrentUser, type User } from "../data/community";
+import LoginPrompt from "../community/LoginPrompt";
+import SchedulingSteps from "./SchedulingSteps";
+import { cancelMeeting, getMeetings, type Meeting } from "../../data/consultations";
+import { getCurrentUser, type User } from "../../data/community";
 
 type CancelDialogProps = {
   meeting: Meeting;
@@ -106,6 +107,10 @@ export default function ScheduledMeetings() {
 
   return (
     <section className="mt-8">
+      {/* The steps explain the flow to visitors and first-time bookers,
+          and stop taking up space once the parent has meetings. */}
+      {!isLoading && user === null && <SchedulingSteps />}
+
       <h2 className="text-lg font-semibold">Scheduled consultations</h2>
 
       {isLoading && <p className="mt-3 text-sm text-community-muted">Loading...</p>}
