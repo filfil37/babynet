@@ -1,9 +1,5 @@
 import { supabase } from "../lib/supabase";
-
-export type User = {
-  id: string;
-  name: string;
-};
+import type { User } from "./auth";
 
 export type Post = {
   id: number;
@@ -89,25 +85,6 @@ export function showNewPostFirst(age: string, topic: string) {
   if (savedView.topic !== topic) {
     savedView.topic = "All";
   }
-}
-
-export async function getCurrentUser(): Promise<User | null> {
-  const { data } = await supabase.auth.getSession();
-  const user = data.session?.user;
-  if (!user) {
-    return null;
-  }
-  const name = user.user_metadata.name ?? user.email?.split("@")[0] ?? "Parent";
-  return { id: user.id, name: name };
-}
-
-export async function logIn(email: string, password: string) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) throw error;
-}
-
-export async function logOut() {
-  await supabase.auth.signOut();
 }
 
 function toPost(row: any): Post {

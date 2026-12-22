@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { InlineWidget, useCalendlyEventListener } from "react-calendly";
 import { ArrowLeft, CheckCircle2, CreditCard } from "lucide-react";
-import LoginPrompt from "../components/community/LoginPrompt";
+import LoginPrompt from "../components/LoginPrompt";
 import { confirmBooking, type Meeting } from "../data/consultations";
 import { getDoctors } from "../data/doctors";
-import { getCurrentUser, type User } from "../data/community";
+import { getCurrentUser, type User } from "../data/auth";
 
 type Scheduled = {
   eventUri: string;

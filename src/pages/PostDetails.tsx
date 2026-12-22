@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft, Bookmark, Heart, Pencil, Trash2 } from "lucide-react";
 import Avatar from "../components/community/Avatar";
 import ConfirmDialog from "../components/community/ConfirmDialog";
-import LoginPrompt from "../components/community/LoginPrompt";
+import LoginPrompt from "../components/LoginPrompt";
 import PostImage from "../components/community/PostImage";
 import PostText from "../components/community/PostText";
 import TopicTag from "../components/community/TopicTag";
@@ -13,15 +13,14 @@ import {
   deletePost,
   getAgeColor,
   getComments,
-  getCurrentUser,
   getPost,
   toggleLike,
   toggleSave,
   type Comment,
   type Post,
-  type User,
 } from "../data/community";
 import { timeAgo } from "../utils/timeAgo";
+import { getCurrentUser, type User } from "../data/auth";
 
 export default function PostDetails() {
   const { id } = useParams();
