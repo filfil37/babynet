@@ -5,15 +5,14 @@ import Avatar from "../components/community/Avatar";
 import {
   addPost,
   ageGroups,
-  getCurrentUser,
   getPost,
   PREGNANCY_AGE,
   showNewPostFirst,
   topics,
   updatePost,
   type Post,
-  type User,
 } from "../data/community";
+import { getCurrentUser, type User } from "../data/auth";
 
 const MAX_LENGTH = 1500;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;

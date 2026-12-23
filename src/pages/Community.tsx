@@ -4,11 +4,12 @@ import { ChevronDown, Plus, Search } from "lucide-react";
 import CommunityFilters from "../components/community/CommunityFilters";
 import CommunityHeader from "../components/community/CommunityHeader";
 import CommunitySidebar from "../components/community/CommunitySidebar";
-import LoginPrompt from "../components/community/LoginPrompt";
 import PostCard from "../components/community/PostCard";
 import ConfirmDialog from "../components/community/ConfirmDialog";
 import WellbeingCard from "../components/community/WellbeingCard";
-import { deletePost, getCurrentUser, getPosts, savedView, sortOptions, toggleLike, toggleSave, type Post, type User } from "../data/community";
+import LoginPrompt from "../components/LoginPrompt";
+import { getCurrentUser, type User } from "../data/auth";
+import { deletePost, getPosts, savedView, sortOptions, toggleLike, toggleSave, type Post } from "../data/community";
 
 const tabs = ["All posts", "My posts", "Saved"];
 const POSTS_PER_PAGE = 10;
