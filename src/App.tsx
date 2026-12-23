@@ -6,6 +6,9 @@ import PostDetails from "./pages/PostDetails";
 import PostForm from "./pages/PostForm";
 import Booking from "./pages/Booking";
 import Login from "./pages/Login";
+import Recipes from "./pages/Recipes";
+import RecipeDetails from "./pages/RecipeDetails";
+import RecipeForm from "./pages/RecipeForm";
 
 function App() {
   return (
@@ -13,7 +16,10 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" />
-        <Route path="/recipes" />
+        <Route path="/recipes" element={<Recipes />} />
+        <Route path="/recipes/new" element={<RecipeForm />} />
+        <Route path="/recipes/edit/:id" element={<RecipeForm />} />
+        <Route path="/recipes/:id" element={<RecipeDetails />} />
         <Route path="/community" element={<Community />} />
         <Route path="/community/new" element={<PostForm />} />
         <Route path="/community/edit/:id" element={<PostForm />} />
