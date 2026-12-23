@@ -1,3 +1,4 @@
+import { Baby, Blocks, Milk, UsersRound, Volleyball } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import type { User } from "./auth";
 
@@ -36,15 +37,21 @@ export type NewPost = {
 };
 
 export const ageGroups = [
-  { label: "All", color: "bg-community-light" },
-  { label: "0–6 m", color: "bg-pastel-pink" },
-  { label: "6–12 m", color: "bg-pastel-blue" },
-  { label: "1–2 y", color: "bg-pastel-yellow" },
-  { label: "2–3 y", color: "bg-pastel-lavender" },
+  { label: "All", name: "All ages", color: "bg-community-light", icon: UsersRound },
+  { label: "0–6 m", name: "0–6 months", color: "bg-pastel-pink", icon: Milk },
+  { label: "6–12 m", name: "6–12 months", color: "bg-pastel-blue", icon: Baby },
+  { label: "1–2 y", name: "1–2 years", color: "bg-pastel-yellow", icon: Blocks },
+  { label: "2–3 y", name: "2–3 years", color: "bg-pastel-lavender", icon: Volleyball },
 ];
+
+// Pregnancy posts have no child's age, so this value is saved instead.
+export const PREGNANCY_AGE = "Expecting";
+
+export const sortOptions = ["Newest", "Popular", "Unanswered"];
 
 export const topics = [
   "All",
+  "Pregnancy",
   "Breastfeeding",
   "Nutrition",
   "Sleep",

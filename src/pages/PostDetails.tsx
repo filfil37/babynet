@@ -14,6 +14,7 @@ import {
   getAgeColor,
   getComments,
   getPost,
+  PREGNANCY_AGE,
   toggleLike,
   toggleSave,
   type Comment,
@@ -167,7 +168,9 @@ export default function PostDetails() {
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className={"rounded-md px-2 py-0.5 text-xs font-medium " + getAgeColor(post.age)}>{post.age}</span>
+              {post.age !== PREGNANCY_AGE && (
+                <span className={"rounded-md px-2 py-0.5 text-xs font-medium " + getAgeColor(post.age)}>{post.age}</span>
+              )}
               <TopicTag topic={post.topic} />
             </div>
           </div>
