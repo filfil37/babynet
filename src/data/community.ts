@@ -44,7 +44,6 @@ export const ageGroups = [
   { label: "2–3 y", name: "2–3 years", color: "bg-pastel-lavender", icon: Volleyball },
 ];
 
-// Pregnancy posts have no child's age, so this value is saved instead.
 export const PREGNANCY_AGE = "Expecting";
 
 export const sortOptions = ["Newest", "Popular", "Unanswered"];

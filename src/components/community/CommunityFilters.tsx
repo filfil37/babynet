@@ -16,7 +16,6 @@ type CommunityFiltersProps = {
 const selectStyle =
   "h-11 w-full cursor-pointer appearance-none rounded-[10px] border border-community-border bg-white pl-3 pr-9 text-[15px] font-normal text-community-text outline-none focus:border-community-primary";
 
-// Filters for phones and tablets. Large screens use CommunitySidebar.
 export default function CommunityFilters({
   selectedAge,
   selectedTopic,
