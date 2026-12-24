@@ -41,7 +41,7 @@ export default function CommunitySidebar({
         </button>
       </div>
 
-      <h3 className="mt-3 px-2 text-sm font-semibold">Child's age</h3>
+      <h3 className="mt-3 px-2 text-sm font-semibold">Age</h3>
       <div className="mt-1.5 flex flex-col gap-0.5">
         {ageGroups.map((age) => {
           const Icon = age.icon;
