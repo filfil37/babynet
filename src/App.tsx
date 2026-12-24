@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router";
 import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
 import Consultations from "./pages/Consultations";
 import Community from "./pages/Community";
 import PostDetails from "./pages/PostDetails";
@@ -15,7 +16,7 @@ function App() {
     <>
       <Navbar />
       <Routes>
-        <Route path="/" />
+        <Route path="/" element={<Home />} />
         <Route path="/recipes" element={<Recipes />} />
         <Route path="/recipes/new" element={<RecipeForm />} />
         <Route path="/recipes/edit/:id" element={<RecipeForm />} />

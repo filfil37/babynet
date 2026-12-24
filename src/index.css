@@ -23,6 +23,9 @@
   --color-pastel-peach: #fce6d9;
   --color-pastel-mint: #e2f3eb;
   --color-pastel-gray: #edf1f6;
+
+  --color-logo-pink: #e07f98;
+  --color-underline-pink: #efa8b5;
 }
 
 .font-community :focus-visible {
