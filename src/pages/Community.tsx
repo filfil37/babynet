@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { ChevronDown, Plus, Search } from "lucide-react";
+import { ChevronDown, PanelLeftOpen, Plus, Search } from "lucide-react";
 import CommunityFilters from "../components/community/CommunityFilters";
 import CommunityHeader from "../components/community/CommunityHeader";
+import CommunityInfo from "../components/community/CommunityInfo";
 import CommunitySidebar from "../components/community/CommunitySidebar";
 import PostCard from "../components/community/PostCard";
 import ConfirmDialog from "../components/community/ConfirmDialog";
@@ -28,6 +29,7 @@ export default function Community() {
   const [sort, setSort] = useState(savedView.sort);
   const [visibleCount, setVisibleCount] = useState(savedView.visibleCount);
   const [loginMessage, setLoginMessage] = useState("");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [postToDelete, setPostToDelete] = useState<Post | null>(null);
 
   useEffect(() => {
@@ -207,21 +209,8 @@ export default function Community() {
 
   return (
     <div className="min-h-screen bg-community-background pb-28 font-community text-community-text">
-      <div className="mx-auto max-w-[1100px] px-4 pb-6 sm:px-6">
-        <CommunityHeader onNewPost={handleNewPost} />
-
-        <CommunityFilters
-          selectedAge={selectedAge}
-          selectedTopic={selectedTopic}
-          sort={sort}
-          onAgeChange={handleAgeChange}
-          onTopicChange={handleTopicChange}
-          onSortChange={handleSort}
-          hasFilters={hasFilters}
-          onClearFilters={clearFilters}
-        />
-
-        <div className="lg:mt-4 lg:flex lg:gap-6">
+      <div className="px-4 pb-6 sm:px-6 lg:flex lg:gap-[18px]">
+        {isSidebarOpen ? (
           <CommunitySidebar
             selectedAge={selectedAge}
             selectedTopic={selectedTopic}
@@ -229,12 +218,38 @@ export default function Community() {
             onTopicChange={handleTopicChange}
             hasFilters={hasFilters}
             onClearFilters={clearFilters}
+            onClose={() => setIsSidebarOpen(false)}
           />
+        ) : (
+          <div className="hidden w-12 shrink-0 border-r border-community-border pt-6 lg:block">
+            <button
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Show filters"
+              className="sticky top-6 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-community-muted hover:bg-community-header hover:text-community-text"
+            >
+              <PanelLeftOpen size={20} strokeWidth={1.8} />
+            </button>
+          </div>
+        )}
 
+        <div className="mx-auto flex w-full min-w-0 max-w-[820px] gap-[18px] xl:max-w-[1000px]">
           <div className="min-w-0 flex-1">
+            <CommunityHeader />
+
+            <CommunityFilters
+              selectedAge={selectedAge}
+              selectedTopic={selectedTopic}
+              sort={sort}
+              onAgeChange={handleAgeChange}
+              onTopicChange={handleTopicChange}
+              onSortChange={handleSort}
+              hasFilters={hasFilters}
+              onClearFilters={clearFilters}
+            />
+
             {selectedTopic === "Parent wellbeing" && <WellbeingCard />}
 
-            <div className="mt-5 flex gap-6 border-b border-community-border lg:mt-0 lg:pt-2">
+            <div className="mt-5 flex gap-6 border-b border-community-border">
               {tabs.map((tab) => {
                 let style = "-mb-px cursor-pointer whitespace-nowrap border-b-2 pb-3 text-[15px]";
                 if (tab === selectedTab) {
@@ -285,6 +300,13 @@ export default function Community() {
                 </select>
                 <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-community-muted" />
               </div>
+              <button
+                onClick={handleNewPost}
+                className="hidden h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border border-community-primary/40 bg-white px-4 text-sm font-semibold text-community-primary hover:bg-community-light sm:flex"
+              >
+                <Plus size={16} strokeWidth={2.2} />
+                New post
+              </button>
             </div>
 
             <div className="mt-4 flex flex-col gap-3 sm:gap-4">
@@ -328,6 +350,8 @@ export default function Community() {
               </div>
             )}
           </div>
+
+          <CommunityInfo />
         </div>
       </div>
 

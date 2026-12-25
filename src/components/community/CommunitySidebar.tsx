@@ -1,4 +1,4 @@
-import { Check, LayoutGrid } from "lucide-react";
+import { Check, LayoutGrid, PanelLeftClose } from "lucide-react";
 import { ageGroups, topics } from "../../data/community";
 import { topicStyles } from "../../data/topicStyles";
 
@@ -9,6 +9,7 @@ type CommunitySidebarProps = {
   onTopicChange: (topic: string) => void;
   hasFilters: boolean;
   onClearFilters: () => void;
+  onClose: () => void;
 };
 
 const itemStyle =
@@ -23,18 +24,24 @@ export default function CommunitySidebar({
   onTopicChange,
   hasFilters,
   onClearFilters,
+  onClose,
 }: CommunitySidebarProps) {
   return (
-    <aside
-      aria-label="Filters"
-      className="sticky top-[114px] hidden max-h-[calc(100vh-130px)] w-[232px] shrink-0 self-start overflow-y-auto rounded-2xl border border-community-border bg-white p-3 lg:block"
-    >
-      <div className="flex items-center justify-between px-2">
+    <aside aria-label="Filters" className="hidden w-[252px] shrink-0 border-r border-community-border lg:block">
+      <div className="sticky top-0 max-h-[calc(100vh-77px)] overflow-y-auto py-6 pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-1.5 pr-2">
+        <button
+          onClick={onClose}
+          aria-label="Hide filters"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-community-muted hover:bg-community-header hover:text-community-text"
+        >
+          <PanelLeftClose size={20} strokeWidth={1.8} />
+        </button>
         <h2 className="text-lg font-semibold">Filters</h2>
         <button
           onClick={onClearFilters}
           disabled={!hasFilters}
-          className="cursor-pointer text-[13px] font-semibold text-community-primary hover:underline disabled:cursor-default disabled:text-community-muted disabled:no-underline disabled:opacity-60"
+          className="ml-auto cursor-pointer text-[13px] font-semibold text-community-primary hover:underline disabled:cursor-default disabled:text-community-muted disabled:no-underline disabled:opacity-60"
           aria-label="Reset filters"
         >
           Reset
@@ -87,6 +94,7 @@ export default function CommunitySidebar({
             </button>
           );
         })}
+      </div>
       </div>
     </aside>
   );
