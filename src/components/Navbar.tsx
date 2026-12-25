@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import Logo from "./Logo";
 import { getCurrentUser, logOut, type User } from "../data/auth";
@@ -89,12 +89,20 @@ export default function Navbar() {
             Log in
           </Link>
         ) : (
-          <button
-            onClick={handleLogOut}
-            className="flex h-10 cursor-pointer items-center justify-self-end rounded-lg border border-community-primary px-4 text-[15px] font-semibold text-community-primary hover:bg-community-light lg:px-6 lg:text-base"
-          >
-            Log out
-          </button>
+          <div className="flex items-center justify-self-end gap-2 rounded-full border border-community-border bg-white py-1 pl-1 pr-1 lg:pr-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pastel-blue text-community-primary">
+              <span>{user.name.charAt(0).toUpperCase()}</span>
+            </span>
+            <span className="hidden max-w-[140px] truncate text-[15px] font-medium text-community-text lg:block">
+              {user.name}
+            </span>
+            <button
+              onClick={handleLogOut}
+              className="flex h-8 cursor-pointer items-center rounded-full px-3 text-[14px] font-semibold text-community-primary hover:bg-community-light"
+            >
+              Log out
+            </button>
+          </div>
         )}
       </nav>
 

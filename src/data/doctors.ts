@@ -13,7 +13,7 @@ const doctors: Doctor[] = [
   {
     id: "jane-child",
     name: "Jane Child, Midwife",
-    description: "Midwife with 12 years of experience. Supporting families through the fourth trimester: recovery after birth, newborn care basics, sleep safety and honest answers to the questions you're embarrassed to ask.",
+    description: "Midwife with 12 years of experience, supporting families through the fourth trimester: recovery after birth, newborn care basics, sleep safety and honest answers to the questions you're embarrassed to ask.",
     photo: "/doctor1.jpg",
     calendlyUrl: "https://calendly.com/babynet/jane-child",
   },
@@ -34,14 +34,14 @@ const doctors: Doctor[] = [
   {
     id: "henris-smith",
     name: "Henris Smith, Dietitian",
-    description: "Dietitian with a doctorate in nutrition science and a focus on feeding babies: starting solids, allergen introduction, iron-rich first foods and what to do when your toddler refuses everything green. Parents leave each session with a simple, realistic plan, not a rulebook.",
+    description: "Dietitian with a doctorate in nutrition science and a focus on feeding babies: starting solids, allergen introduction, iron-rich first foods and what to do when your toddler refuses everything green.",
     photo: "/doctor3.jpg",
     calendlyUrl: "https://calendly.com/babynet/henris-smith",
   },
   {
     id: "alexei-fernsby",
     name: "Alexei Fernsby, Sleep Consultant",
-    description: "Certified sleep consultant who has helped more than 400 parents: newborn sleep patterns, the four-month regression, nap schedules, moving out of the crib and surviving the toddler bedtime standoff. Having gentle and family-specific approach, with no one-size-fits-all plans.",
+    description: "Certified sleep consultant who has helped more than 400 parents: newborn sleep patterns, the four-month regression, nap schedules, moving out of the crib and surviving the toddler bedtime standoff.",
     photo: "/doctor2.jpg",
     calendlyUrl: "https://calendly.com/babynet/alexei-fernsby",
   },

@@ -2,7 +2,7 @@ export default function SchedulingSteps() {
 	const steps = [
 		{ number: "1", text: "Find an expert" },
 		{ number: "2", text: "Choose time that works for you" },
-		{ number: "3", text: "Enter payment details" },
+		{ number: "3", text: "Meet online and get answers" },
 	];
 
 	return (
