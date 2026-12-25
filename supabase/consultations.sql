@@ -8,7 +8,6 @@ create table consultations (
   calendly_event_uri text not null unique,
   starts_at timestamptz not null,
   status text not null default 'scheduled' check (status in ('scheduled', 'canceled')),
-  payment_status text not null default 'unpaid' check (payment_status in ('unpaid', 'paid')),
   created_at timestamptz not null default now()
 );
 

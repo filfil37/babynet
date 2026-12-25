@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { InlineWidget, useCalendlyEventListener } from "react-calendly";
-import { ArrowLeft, CheckCircle2, CreditCard } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import LoginPrompt from "../components/LoginPrompt";
 import { confirmBooking, type Meeting } from "../data/consultations";
 import { getDoctors } from "../data/doctors";
@@ -15,9 +15,9 @@ type Scheduled = {
 // The hook's event carries the URIs at e.data.payload.event.uri and
 // e.data.payload.invitee.uri; the other shapes are kept as fallbacks.
 function extractUris(detail: any): Scheduled | null {
-  const payload = detail?.data?.payload ?? detail?.payload ?? detail ?? {};
-  const eventUri = payload.event?.uri ?? payload.event_uri ?? payload.eventUri;
-  const inviteeUri = payload.invitee?.uri ?? payload.invitee_uri ?? payload.inviteeUri;
+  const payload = detail?.data?.payload ?? {};
+  const eventUri = payload.event?.uri;
+  const inviteeUri = payload.invitee?.uri;
   if (typeof eventUri !== "string" || typeof inviteeUri !== "string") {
     return null;
   }
@@ -27,6 +27,7 @@ function extractUris(detail: any): Scheduled | null {
 export default function Booking() {
   const { id } = useParams();
   const doctor = getDoctors().find((d) => d.id === id);
+  const navigate = useNavigate();
 
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -111,6 +112,7 @@ export default function Booking() {
     try {
       const saved = await confirmBooking(scheduled.eventUri, scheduled.inviteeUri, doctor?.id ?? "", doctor?.name ?? "");
       setMeeting(saved);
+      navigate("/consultations")
     } catch {
       setErrorMessage("The booking could not be saved. Please try again.");
     }
@@ -130,21 +132,7 @@ export default function Booking() {
         <h1 className="mt-4 text-[26px] font-bold leading-tight sm:text-[31px]">Book with {doctor.name}</h1>
         <p className="mt-0.5 text-[15px] text-community-subtle">Pick a time that works for you.</p>
 
-        {meeting !== null ? (
-          <div className="mt-6 rounded-2xl border border-community-border bg-white p-8 text-center">
-            <CheckCircle2 size={40} className="mx-auto text-community-primary" />
-            <h2 className="mt-3 text-xl font-semibold">Consultation booked</h2>
-            <p className="mt-1 text-sm text-community-body">
-              {meeting.doctorName} will meet you on {meeting.startsAt.toLocaleString()}.
-            </p>
-            <Link
-              to="/consultations"
-              className="mt-5 inline-block rounded-[10px] bg-community-primary px-5 py-2.5 text-[15px] font-semibold text-white hover:bg-community-primary-hover"
-            >
-              See my consultations
-            </Link>
-          </div>
-        ) : scheduled === null ? (
+        {(meeting === null && scheduled === null) && (
           <>
             <div className="mt-6 overflow-hidden rounded-2xl border border-community-border bg-white">
               <InlineWidget url={doctor.calendlyUrl} styles={{ height: 680 }} />
@@ -153,20 +141,14 @@ export default function Booking() {
               <p className="mt-4 rounded-[10px] bg-rose-50 px-4 py-3 text-sm text-rose-700">{errorMessage}</p>
             )}
           </>
-        ) : (
+        )}
+
+        {(meeting === null && scheduled !== null) && (
           <div className="mt-6 rounded-2xl border border-community-border bg-white p-5 sm:p-7">
-            <h2 className="text-xl font-bold">Payment</h2>
+            <h2 className="text-xl font-bold">Confirmation</h2>
             <p className="mt-1 text-[15px] text-community-body">
               You picked a time with {doctor.name}. Confirm below to add the consultation to your list.
             </p>
-
-            <div className="mt-4 flex items-start gap-3 rounded-lg bg-pastel-yellow px-4 py-3 text-sm text-[#7a5a0d]">
-              <CreditCard size={16} className="mt-0.5 shrink-0" />
-              <p>
-                Payment step: card processing needs a provider such as Stripe and account keys, so this is a
-                placeholder for now. The consultation is saved as unpaid until payment is connected.
-              </p>
-            </div>
 
             {errorMessage !== "" && (
               <p className="mt-4 rounded-lg bg-rose-50 px-4 py-2 text-sm text-rose-700">{errorMessage}</p>

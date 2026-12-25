@@ -1,3 +1,4 @@
+import ConsultationsHeader from "../components/consultations/ConsultationsHeader";
 import ProfileCard from "../components/consultations/ProfileCard";
 import ScheduledMeetings from "../components/consultations/ScheduledMeetings";
 import { getDoctors } from "../data/doctors";
@@ -7,14 +8,8 @@ export default function Consultations() {
 
   return (
     <div className="min-h-screen bg-community-background pb-28 font-community text-community-text">
-      {/* Wider than the community feed: this page is a grid, so it can use more of the screen. */}
-      <div className="mx-auto max-w-[1280px] px-4 pb-6 sm:px-6">
-        <div className="border-b border-community-border py-4">
-          <h1 className="text-[26px] font-bold leading-tight text-community-text sm:text-[31px]">
-            Consultations
-          </h1>
-          <p className="mt-0.5 text-[15px] text-community-subtle">Talk to an expert when you need one.</p>
-        </div>
+      <div className="mx-auto max-w-[1100px] px-4 pb-6 sm:px-6">
+        <ConsultationsHeader />
 
         <ScheduledMeetings />
 

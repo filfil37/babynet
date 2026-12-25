@@ -6,7 +6,6 @@ export type Meeting = {
 	doctorName: string;
 	startsAt: Date;
 	status: "scheduled" | "canceled";
-	paymentStatus: "unpaid" | "paid";
 };
 
 function toMeeting(row: any): Meeting {
@@ -16,7 +15,6 @@ function toMeeting(row: any): Meeting {
 		doctorName: row.doctor_name,
 		startsAt: new Date(row.starts_at),
 		status: row.status,
-		paymentStatus: row.payment_status,
 	};
 }
 
