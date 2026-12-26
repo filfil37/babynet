@@ -123,7 +123,7 @@ export default function Recipes() {
 
   return (
     <div className="min-h-screen bg-community-background pb-28 font-community text-community-text">
-      <div className="mx-auto max-w-[1100px] px-4 pb-6 sm:px-6">
+      <div className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
         <RecipesHeader onNewRecipe={handleNewRecipe} />
 
         <RecipeFilters
