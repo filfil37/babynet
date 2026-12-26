@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, UserRound, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import Logo from "./Logo";
 import { getCurrentUser, logOut, type User } from "../data/auth";

@@ -90,7 +90,7 @@ export default function ScheduledMeetings() {
 
 							<div>
 								<p className="text-[15px] font-semibold">{meeting.doctorName}</p>
-								<p className="mt-0.5 text-[13px] text-community-muted">{meeting.startsAt.toLocaleString()}</p>
+								<p className="mt-0.5 text-[13px] text-community">{meeting.startsAt.toLocaleString()}</p>
 							</div>
 
 							<div className="flex items-center gap-3">
