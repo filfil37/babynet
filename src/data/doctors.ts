@@ -38,14 +38,14 @@ const doctors: Doctor[] = [
 		id: "henris-smith",
 		name: "Henris Smith, Dietitian",
 		description: "Dietitian with a doctorate in nutrition science and a focus on feeding babies: starting solids, allergen introduction, iron-rich first foods and what to do when your toddler refuses everything green.",
-		photo: doctorM1,
+		photo: doctorM2,
 		calendlyUrl: "https://calendly.com/babynet/henris-smith",
 	},
 	{
 		id: "alexei-fernsby",
 		name: "Alexei Fernsby, Sleep Consultant",
 		description: "Certified sleep consultant who has helped more than 400 parents: newborn sleep patterns, the four-month regression, nap schedules, moving out of the crib and surviving the toddler bedtime standoff.",
-		photo: doctorM2,
+		photo: doctorM1,
 		calendlyUrl: "https://calendly.com/babynet/alexei-fernsby",
 	},
 ];
