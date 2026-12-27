@@ -13,7 +13,6 @@ type RecipeFiltersProps = {
   onClearFilters: () => void;
 };
 
-// Age and meal filters, both spread over the full width of the page.
 export default function RecipeFilters({
   selectedAge,
   selectedMeal,

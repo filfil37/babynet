@@ -1,6 +1,5 @@
 import { Apple, Coffee, Moon, Soup } from "lucide-react";
 
-// Same look as the community TopicTag: soft pastel background with a darker text color.
 const mealStyles = [
   { meal: "Breakfast", style: "bg-pastel-yellow text-[#7a5a0d]", icon: Coffee },
   { meal: "Lunch", style: "bg-pastel-mint text-[#2e6b4f]", icon: Soup },

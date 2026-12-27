@@ -302,7 +302,12 @@ export default function Community() {
               </div>
               <button
                 onClick={handleNewPost}
-                className="hidden h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border border-community-primary/40 bg-white px-4 text-sm font-semibold text-community-primary hover:bg-community-light sm:flex"
+                className={
+                  "hidden h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border px-4 text-sm font-semibold sm:flex " +
+                  (user !== null
+                    ? "border-community-primary bg-community-primary text-white hover:bg-community-primary-hover"
+                    : "border-community-primary/40 bg-white text-community-primary hover:bg-community-light")
+                }
               >
                 <Plus size={16} strokeWidth={2.2} />
                 New post

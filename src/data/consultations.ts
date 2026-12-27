@@ -24,8 +24,6 @@ export async function getMeetings(): Promise<Meeting[]> {
 	return data.map(toMeeting);
 }
 
-// Called after the parent picks a time in the Calendly widget.
-// The Edge Function looks up the real time in Calendly's API and saves the meeting
 export async function confirmBooking(eventUri: string, inviteeUri: string, doctorId: string, doctorName: string): Promise<Meeting> {
 	const { data, error } = await supabase.functions.invoke("consultations", {
 		body: { action: "confirm", eventUri, inviteeUri, doctorId, doctorName },

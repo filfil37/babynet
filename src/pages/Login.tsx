@@ -22,7 +22,6 @@ export default function Login() {
 	const [infoMessage, setInfoMessage] = useState("");
 	const [isSaving, setIsSaving] = useState(false);
 
-
 	function switchMode(next: Mode) {
 		setMode(next);
 		setErrorMessage("");
@@ -53,11 +52,9 @@ export default function Login() {
 
 			const data = await signUp(name.trim(), email.trim(), password);
 if (data.session !== null) {
-// Email confirmation is off: the account is ready right away.
 navigate("/recipes");
 return;
 }
-// Email confirmation is on: wait for the click in the inbox.
 setInfoMessage("Almost there! We sent a confirmation link to " + email.trim() + ". Click it, then log in.");
 setPassword("");
 		} catch (e) {

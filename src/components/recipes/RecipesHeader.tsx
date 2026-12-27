@@ -1,10 +1,3 @@
-import { Plus } from "lucide-react";
-
-type RecipesHeaderProps = {
-  onNewRecipe: () => void;
-};
-
-// Same layout as the community header: small illustration, title, one line of text and a button.
 function BowlIllustration() {
   return (
     <svg viewBox="0 0 56 48" className="h-10 w-12 shrink-0 sm:h-12 sm:w-14" aria-hidden="true">
@@ -21,7 +14,7 @@ function BowlIllustration() {
   );
 }
 
-export default function RecipesHeader({ onNewRecipe }: RecipesHeaderProps) {
+export default function RecipesHeader() {
   return (
     <div className="z-20 -mx-4 flex items-center gap-3 border-b border-community-border bg-community-background px-4 py-4 sm:-mx-6 sm:gap-4 sm:px-6">
       <BowlIllustration />
@@ -30,14 +23,6 @@ export default function RecipesHeader({ onNewRecipe }: RecipesHeaderProps) {
         <h1 className="text-[26px] font-bold leading-tight text-community-text sm:text-[31px]">Recipes</h1>
         <p className="mt-0.5 text-[15px] text-community-subtle sm:text-base">Simple, healthy meals for little ones.</p>
       </div>
-
-      <button
-        onClick={onNewRecipe}
-        className="ml-auto hidden h-[42px] shrink-0 cursor-pointer items-center gap-2 rounded-[10px] bg-community-primary px-4 text-sm font-semibold text-white hover:bg-community-primary-hover sm:flex"
-      >
-        <Plus size={18} />
-        Share a recipe
-      </button>
     </div>
   );
 }

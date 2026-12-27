@@ -8,7 +8,6 @@ import { getAgeColor } from "../data/community";
 import { fromAgeLabel, getBuiltInRecipe, type Recipe } from "../data/recipes";
 import { deleteRecipe, getParentRecipe } from "../data/parentRecipes";
 
-// Recipes shared by parents have a number as id, BabyNet's own recipes have a word.
 function isParentRecipeId(id: string): boolean {
   return /^\d+$/.test(id);
 }
@@ -21,7 +20,6 @@ export default function RecipeDetails() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  // Ingredients the parent has ticked off while cooking.
   const [checked, setChecked] = useState<number[]>([]);
 
   useEffect(() => {

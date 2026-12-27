@@ -5,7 +5,6 @@ import { allergenOptions, mealTypes, recipeAges, type MealType, type Recipe } fr
 import { addRecipe, getParentRecipe, updateRecipe } from "../data/parentRecipes";
 import { getCurrentUser, type User } from "../data/auth";
 
-// Same limits and styles as the community post form.
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -21,7 +20,6 @@ function releasePreview(url: string | null) {
   }
 }
 
-// One ingredient / step / tip per line; empty lines are ignored.
 function toLines(text: string): string[] {
   return text
     .split("\n")

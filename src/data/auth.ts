@@ -15,8 +15,6 @@ export async function getCurrentUser(): Promise<User | null> {
 	return { id: user.id, name: name };
 }
 
-// The name is stored in user_metadata
-// if Supabase requires email confirmation the returned session is null
 export async function signUp(name: string, email: string, password: string) {
 	const { data, error } = await supabase.auth.signUp({email, password, options: { data: { name } }, });
 	if (error) throw error;

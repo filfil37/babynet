@@ -1,5 +1,3 @@
-// Recipes shared by parents, saved in Supabase (table "recipes", see supabase/recipes.sql).
-// Same structure as data/community.ts.
 import { supabase } from "../lib/supabase";
 import type { User } from "./auth";
 import type { MealType, Recipe } from "./recipes";

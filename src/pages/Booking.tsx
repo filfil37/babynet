@@ -12,8 +12,6 @@ type Scheduled = {
   inviteeUri: string;
 };
 
-// The hook's event carries the URIs at e.data.payload.event.uri and
-// e.data.payload.invitee.uri; the other shapes are kept as fallbacks.
 function extractUris(detail: any): Scheduled | null {
   const payload = detail?.data?.payload ?? {};
   const eventUri = payload.event?.uri;
@@ -49,7 +47,6 @@ export default function Booking() {
     loadPage();
   }, []);
 
-  // The documented way to hear about the booking from the widget.
   useCalendlyEventListener({
     onEventScheduled: (e) => {
       const uris = extractUris(e);

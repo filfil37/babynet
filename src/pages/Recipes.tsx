@@ -12,7 +12,6 @@ import { getCurrentUser, type User } from "../data/auth";
 
 const tabs = ["All recipes", "My recipes"];
 
-// Remembers the filters while the user opens a recipe and comes back (like savedView in community).
 const savedRecipeView = {
   age: "All",
   meal: "All",
@@ -43,7 +42,6 @@ export default function Recipes() {
       try {
         setParentRecipes(await getParentRecipes());
       } catch {
-        // BabyNet's own recipes still show, only the shared ones are missing.
         setErrorMessage("Recipes shared by parents could not be loaded. Check your connection and try again.");
       }
       setIsLoading(false);
@@ -93,7 +91,6 @@ export default function Recipes() {
   const isNewborn = selectedAge === "0–6 m";
   const myRecipesCount = parentRecipes.filter((recipe) => recipe.isMine).length;
 
-  // Newest recipes from parents first, then BabyNet's own.
   let visibleRecipes = [...parentRecipes, ...getBuiltInRecipes()];
 
   if (selectedTab === "My recipes") {
@@ -124,7 +121,7 @@ export default function Recipes() {
   return (
     <div className="min-h-screen bg-community-background pb-28 font-community text-community-text">
       <div className="mx-auto max-w-[1200px] px-4 pb-6 sm:px-6">
-        <RecipesHeader onNewRecipe={handleNewRecipe} />
+        <RecipesHeader />
 
         <RecipeFilters
           selectedAge={selectedAge}
@@ -155,16 +152,31 @@ export default function Recipes() {
           })}
         </div>
 
-        <div className="relative mt-4">
-          <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-community-muted" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => handleSearch(e.target.value)}
-            placeholder="Search recipes or ingredients"
-            aria-label="Search recipes"
-            className="h-11 w-full rounded-[10px] border border-community-border bg-white pl-10 pr-3 text-[15px] outline-none placeholder:text-community-muted focus:border-community-primary"
-          />
+        <div className="mt-4 flex gap-3">
+          <div className="relative min-w-0 flex-1">
+            <Search size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-community-muted" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder="Search recipes or ingredients"
+              aria-label="Search recipes"
+              className="h-11 w-full rounded-[10px] border border-community-border bg-white pl-10 pr-3 text-[15px] outline-none placeholder:text-community-muted focus:border-community-primary"
+            />
+          </div>
+
+          <button
+            onClick={handleNewRecipe}
+            className={
+              "hidden h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-[10px] border px-4 text-sm font-semibold sm:flex " +
+              (user !== null
+                ? "border-community-primary bg-community-primary text-white hover:bg-community-primary-hover"
+                : "border-community-primary/40 bg-white text-community-primary hover:bg-community-light")
+            }
+          >
+            <Plus size={16} strokeWidth={2.2} />
+            Share a recipe
+          </button>
         </div>
 
         {errorMessage !== "" && (

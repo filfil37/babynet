@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
 
-// Links to the dietitian's profile in Consultations (id "henris-smith" in src/data/doctors.ts).
 export default function DietitianCard() {
   return (
     <Link

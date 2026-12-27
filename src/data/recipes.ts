@@ -1,21 +1,12 @@
-// BabyNet's own recipes are kept in this file (like doctors.ts), so they always show, even without the database.
-// Recipes shared by parents are in Supabase (see parentRecipes.ts). To add a built-in recipe, copy one object below and change it.
-//
-// Photos are real photographs from Pexels (free to use, see https://www.pexels.com/license/).
-// They are loaded straight from images.pexels.com; each recipe keeps a link to the original
-// photo page and the photographer's name, which is shown under the photo.
 
 export type MealType = "Breakfast" | "Lunch" | "Dinner" | "Snack";
 
 export type Recipe = {
-  // Built-in recipes use a word id ("banana-oatmeal"); recipes shared by parents use their database number ("12").
   id: string;
-  // null for BabyNet's own recipes, otherwise the name of the parent who shared it.
   authorName: string | null;
   isMine: boolean;
   title: string;
   description: string;
-  // The youngest age group the recipe is suitable for. Uses the same labels as the community age filter.
   fromAge: string;
   meal: MealType;
   minutes: number;
@@ -25,19 +16,16 @@ export type Recipe = {
   tips: string[];
   allergens: string[];
   photo: string | null;
-  // Only for the built-in recipes (Pexels photos); empty for photos uploaded by parents.
   photoAuthor: string;
   photoPage: string;
 };
 
 type BuiltInRecipe = Omit<Recipe, "authorName" | "isMine">;
 
-// Age groups a recipe can be "from". Recipes for younger babies are also fine for older children.
 export const recipeAges = ["6–12 m", "1–2 y", "2–3 y"];
 
 export const mealTypes: MealType[] = ["Breakfast", "Lunch", "Dinner", "Snack"];
 
-// Allergens a parent can tick when sharing a recipe.
 export const allergenOptions = ["Milk", "Egg", "Gluten", "Fish", "Nuts", "Peanuts", "Soy", "Sesame"];
 
 function pexels(id: number): string {
@@ -363,7 +351,6 @@ const builtInRecipes: BuiltInRecipe[] = [
   },
 ];
 
-// BabyNet's own recipes (always there, even without a connection).
 export function getBuiltInRecipes(): Recipe[] {
   return builtInRecipes.map((recipe) => ({ ...recipe, authorName: null, isMine: false }));
 }
@@ -376,8 +363,6 @@ export function getBuiltInRecipe(id: string): Recipe | null {
   return found;
 }
 
-// A recipe "from 6–12 m" is also good for a 2 year old, so an age filter shows
-// every recipe whose starting age is the same as or younger than the chosen age.
 export function isSuitableFor(recipe: Recipe, age: string): boolean {
   if (age === "All") {
     return true;
@@ -385,7 +370,6 @@ export function isSuitableFor(recipe: Recipe, age: string): boolean {
   return recipeAges.indexOf(recipe.fromAge) <= recipeAges.indexOf(age);
 }
 
-// "6–12 m" -> "From 6 m", "1–2 y" -> "From 1 y"
 export function fromAgeLabel(age: string): string {
   const parts = age.split("–");
   const unit = age.endsWith("m") ? " m" : " y";
